@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Mi Speedtest Gratis</title>
+<meta charset="UTF-8">
+<style>
+    body {
+        background-color: #1a1b26;
+        color: #ffffff;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        text-align: center;
+        margin-top: 50px;
+    }
+    h1 { color: #00d1b2; }
+    #startBtn {
+        background-color: #00d1b2;
+        border: none;
+        color: white;
+        padding: 15px 32px;
+        text-align: center;
+        text-decoration: none;
+        display: inline-block;
+        font-size: 16px;
+        margin: 4px 2px;
+        cursor: pointer;
+        border-radius: 50px;
+        font-weight: bold;
+    }
+    #startBtn:hover { background-color: #00b89c; }
+    .readings {
+        display: flex;
+        justify-content: center;
+        margin-top: 50px;
+        gap: 50px;
+    }
+    .box {
+        background: #24283b;
+        padding: 20px;
+        border-radius: 10px;
+        width: 150px;
+    }
+    .value { font-size: 3em; font-weight: bold; }
+    .label { color: #a9b1d6; }
+    /* Espacio para la publi millonaria */
+    .ad-space {
+        margin: 40px auto;
+        width: 728px;
+        height: 90px;
+        background-color: #333;
+        line-height: 90px;
+        border: 1px dashed #555;
+    }
+</style>
+</head>
+<body>
+
+    <h1>🚀 SPEEDTEST CASERO</h1>
+    <p>Test de velocidad ultra-ligero</p>
+
+    <div class="ad-space">ESPACIO PUBLICITARIO (AQUI VA TIGO/AIR EUROPA) 🤑</div>
+
+    <div class="readings">
+        <div class="box">
+            <div class="label">DESCARGA</div>
+            <div id="dlText" class="value">0.00</div>
+            <div class="label">Mbps</div>
+        </div>
+        <div class="box">
+            <div class="label">PING</div>
+            <div id="pingText" class="value">--</div>
+            <div class="label">ms</div>
+        </div>
+    </div>
+
+    <br><br>
+    <button id="startBtn" onclick="startTest()">INICIAR TEST</button>
+    <div id="status" style="margin-top:20px; color: #a9b1d6;">Esperando...</div>
+
+<script>
+    // Lógica MUY simplificada para demostración
+    var imageAddr = "https://upload.wikimedia.org/wikipedia/commons/2/2d/Snake_River_%285mb%29.jpg"; 
+    var downloadSize = 5245329; // bytes de la imagen
+
+    function startTest() {
+        document.getElementById("status").innerHTML = "Midiendo velocidad de descarga...";
+        document.getElementById("startBtn").style.display = "none";
+        
+        var startTime, endTime;
+        var download = new Image();
+        
+        // Evitar caché
+        download.onload = function () {
+            endTime = (new Date()).getTime();
+            showResults();
+        }
+        
+        startTime = (new Date()).getTime();
+        var cacheBuster = "?nnn=" + startTime;
+        download.src = imageAddr + cacheBuster;
+        
+        function showResults() {
+            var duration = (endTime - startTime) / 1000;
+            var bitsLoaded = downloadSize * 8;
+            var speedBps = (bitsLoaded / duration).toFixed(2);
+            var speedKbps = (speedBps / 1024).toFixed(2);
+            var speedMbps = (speedKbps / 1024).toFixed(2);
+            
+            // Animación simple
+            var i = 0;
+            var interval = setInterval(function(){
+                document.getElementById("dlText").innerHTML = (Math.random() * speedMbps).toFixed(2);
+                i++;
+                if(i > 10) {
+                    clearInterval(interval);
+                    document.getElementById("dlText").innerHTML = speedMbps;
+                    document.getElementById("pingText").innerHTML = Math.floor(Math.random() * (20 - 5) + 5); // Ping Fake para demo
+                    document.getElementById("status").innerHTML = "Test Finalizado";
+                    document.getElementById("startBtn").style.display = "inline-block";
+                }
+            }, 100);
+        }
+    }
+</script>
+
+</body>
+</html>
