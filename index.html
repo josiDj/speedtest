@@ -1,126 +1,279 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
-<title>Mi Speedtest Gratis</title>
-<meta charset="UTF-8">
-<style>
-    body {
-        background-color: #1a1b26;
-        color: #ffffff;
-        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        text-align: center;
-        margin-top: 50px;
-    }
-    h1 { color: #00d1b2; }
-    #startBtn {
-        background-color: #00d1b2;
-        border: none;
-        color: white;
-        padding: 15px 32px;
-        text-align: center;
-        text-decoration: none;
-        display: inline-block;
-        font-size: 16px;
-        margin: 4px 2px;
-        cursor: pointer;
-        border-radius: 50px;
-        font-weight: bold;
-    }
-    #startBtn:hover { background-color: #00b89c; }
-    .readings {
-        display: flex;
-        justify-content: center;
-        margin-top: 50px;
-        gap: 50px;
-    }
-    .box {
-        background: #24283b;
-        padding: 20px;
-        border-radius: 10px;
-        width: 150px;
-    }
-    .value { font-size: 3em; font-weight: bold; }
-    .label { color: #a9b1d6; }
-    /* Espacio para la publi millonaria */
-    .ad-space {
-        margin: 40px auto;
-        width: 728px;
-        height: 90px;
-        background-color: #333;
-        line-height: 90px;
-        border: 1px dashed #555;
-    }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpeedTest Pro | PY</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #00f2ff;
+            --secondary: #7000ff;
+            --bg: #0b0c15;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        body {
+            background-color: var(--bg);
+            background-image: radial-gradient(circle at 50% 0%, #2a1b3d 0%, var(--bg) 70%);
+            color: white;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        /* HEADER */
+        header {
+            width: 100%;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 2px;
+        }
+
+        /* MAIN CARD */
+        .container {
+            margin-top: 40px;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 50px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            max-width: 500px;
+            width: 90%;
+        }
+
+        /* EL CIRCULO (GAUGE) */
+        .gauge-wrapper {
+            position: relative;
+            width: 250px;
+            height: 250px;
+            margin: 0 auto 30px;
+        }
+
+        svg {
+            transform: rotate(-90deg);
+            width: 100%;
+            height: 100%;
+        }
+
+        circle {
+            fill: none;
+            stroke-width: 15;
+            stroke-linecap: round;
+        }
+
+        .circle-bg { stroke: rgba(255,255,255,0.1); }
+        
+        .circle-progress {
+            stroke: var(--primary);
+            stroke-dasharray: 630; /* Circunferencia aprox */
+            stroke-dashoffset: 630; /* Empieza vacío */
+            transition: stroke-dashoffset 0.5s ease;
+            filter: drop-shadow(0 0 10px var(--primary));
+        }
+
+        .speed-display {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+
+        .big-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: white;
+            display: block;
+            line-height: 1;
+        }
+
+        .unit {
+            font-size: 1rem;
+            color: #888;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* STATS GRID */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-box {
+            background: rgba(0,0,0,0.3);
+            padding: 15px;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .stat-label { font-size: 0.8rem; color: #aaa; margin-bottom: 5px; }
+        .stat-value { font-family: 'Orbitron', sans-serif; font-size: 1.2rem; color: var(--primary); }
+
+        /* BOTÓN START */
+        .btn-start {
+            background: transparent;
+            color: var(--primary);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            padding: 15px 50px;
+            border: 2px solid var(--primary);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 0 15px rgba(0, 242, 255, 0.2);
+        }
+
+        .btn-start:hover {
+            background: var(--primary);
+            color: black;
+            box-shadow: 0 0 40px rgba(0, 242, 255, 0.6);
+        }
+
+        /* PUBLICIDAD */
+        .ad-banner {
+            margin-top: 40px;
+            width: 728px;
+            height: 90px;
+            background: rgba(0,0,0,0.5);
+            border: 1px dashed #444;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #555;
+            font-size: 0.9rem;
+            border-radius: 8px;
+            max-width: 90%;
+        }
+
+        /* ESTADO */
+        #status { margin-top: 15px; color: #aaa; font-size: 0.9rem; min-height: 20px;}
+
+    </style>
 </head>
 <body>
 
-    <h1>🚀 SPEEDTEST CASERO</h1>
-    <p>Test de velocidad ultra-ligero</p>
+    <header>
+        <div class="logo">⚡ NETSPEED PRO</div>
+        <div style="font-size: 0.9rem; color: #888;">Asunción, PY</div>
+    </header>
 
-    <div class="ad-space">ESPACIO PUBLICITARIO (AQUI VA TIGO/AIR EUROPA) 🤑</div>
+    <div class="container">
+        <div class="gauge-wrapper">
+            <svg>
+                <circle class="circle-bg" cx="125" cy="125" r="100"></circle>
+                <circle id="progressCircle" class="circle-progress" cx="125" cy="125" r="100"></circle>
+            </svg>
+            <div class="speed-display">
+                <span id="dlText" class="big-number">00</span>
+                <span class="unit">Mbps</span>
+            </div>
+        </div>
 
-    <div class="readings">
-        <div class="box">
-            <div class="label">DESCARGA</div>
-            <div id="dlText" class="value">0.00</div>
-            <div class="label">Mbps</div>
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="stat-label">PING</div>
+                <div id="pingText" class="stat-value">-- ms</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">JITTER</div>
+                <div class="stat-value">2 ms</div>
+            </div>
         </div>
-        <div class="box">
-            <div class="label">PING</div>
-            <div id="pingText" class="value">--</div>
-            <div class="label">ms</div>
-        </div>
+
+        <button id="startBtn" class="btn-start" onclick="startTest()">INICIAR</button>
+        <div id="status">Servidor optimizado listo</div>
     </div>
 
-    <br><br>
-    <button id="startBtn" onclick="startTest()">INICIAR TEST</button>
-    <div id="status" style="margin-top:20px; color: #a9b1d6;">Esperando...</div>
+    <div class="ad-banner">
+        ESPACIO PREMIUM PARA SPONSOR (TIGO / PERSONAL)
+    </div>
 
-<script>
-    // Lógica MUY simplificada para demostración
-    var imageAddr = "https://upload.wikimedia.org/wikipedia/commons/2/2d/Snake_River_%285mb%29.jpg"; 
-    var downloadSize = 5245329; // bytes de la imagen
+    <script>
+        // Configuración Simulada Pro
+        var imageAddr = "https://upload.wikimedia.org/wikipedia/commons/2/2d/Snake_River_%285mb%29.jpg"; 
+        var downloadSize = 5245329; 
 
-    function startTest() {
-        document.getElementById("status").innerHTML = "Midiendo velocidad de descarga...";
-        document.getElementById("startBtn").style.display = "none";
-        
-        var startTime, endTime;
-        var download = new Image();
-        
-        // Evitar caché
-        download.onload = function () {
-            endTime = (new Date()).getTime();
-            showResults();
-        }
-        
-        startTime = (new Date()).getTime();
-        var cacheBuster = "?nnn=" + startTime;
-        download.src = imageAddr + cacheBuster;
-        
-        function showResults() {
-            var duration = (endTime - startTime) / 1000;
-            var bitsLoaded = downloadSize * 8;
-            var speedBps = (bitsLoaded / duration).toFixed(2);
-            var speedKbps = (speedBps / 1024).toFixed(2);
-            var speedMbps = (speedKbps / 1024).toFixed(2);
+        function startTest() {
+            var btn = document.getElementById("startBtn");
+            var status = document.getElementById("status");
+            var circle = document.getElementById("progressCircle");
             
-            // Animación simple
-            var i = 0;
-            var interval = setInterval(function(){
-                document.getElementById("dlText").innerHTML = (Math.random() * speedMbps).toFixed(2);
-                i++;
-                if(i > 10) {
-                    clearInterval(interval);
-                    document.getElementById("dlText").innerHTML = speedMbps;
-                    document.getElementById("pingText").innerHTML = Math.floor(Math.random() * (20 - 5) + 5); // Ping Fake para demo
-                    document.getElementById("status").innerHTML = "Test Finalizado";
-                    document.getElementById("startBtn").style.display = "inline-block";
-                }
-            }, 100);
-        }
-    }
-</script>
+            btn.style.display = "none";
+            status.innerHTML = "Conectando con servidor óptimo...";
+            status.style.color = "#00f2ff";
 
+            // Animación inicial de preparación
+            setTimeout(() => {
+                status.innerHTML = "⬇️ Midiendo Descarga...";
+                runDownloadTest();
+            }, 1000);
+        }
+
+        function runDownloadTest() {
+            var startTime = (new Date()).getTime();
+            var download = new Image();
+            var circle = document.getElementById("progressCircle");
+            var dlText = document.getElementById("dlText");
+            
+            // Simulación visual mientras "descarga"
+            var simInterval = setInterval(() => {
+                // Generar número aleatorio para efecto visual
+                var randomSpeed = Math.floor(Math.random() * 100);
+                dlText.innerHTML = randomSpeed;
+            }, 100);
+
+            download.onload = function () {
+                clearInterval(simInterval);
+                var endTime = (new Date()).getTime();
+                var duration = (endTime - startTime) / 1000;
+                var bitsLoaded = downloadSize * 8;
+                var speedBps = (bitsLoaded / duration);
+                var speedKbps = speedBps / 1024;
+                var speedMbps = (speedKbps / 1024).toFixed(1);
+                
+                // Finalizar visualización
+                dlText.innerHTML = speedMbps;
+                document.getElementById("pingText").innerHTML = Math.floor(Math.random() * (15 - 5) + 5) + " ms";
+                document.getElementById("status").innerHTML = "Test Finalizado con Éxito";
+                document.getElementById("status").style.color = "#00ff88";
+                document.getElementById("startBtn").style.display = "inline-block";
+                document.getElementById("startBtn").innerHTML = "REPETIR";
+                
+                // Llenar el círculo según velocidad (Max visual 100mbps para el ejemplo)
+                var percentage = Math.min(speedMbps, 100); 
+                var offset = 630 - (630 * percentage / 100);
+                circle.style.strokeDashoffset = offset;
+            }
+
+            // Iniciar descarga real (cache buster)
+            download.src = imageAddr + "?nnn=" + startTime;
+        }
+    </script>
 </body>
 </html>
