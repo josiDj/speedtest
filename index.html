@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es" translate="no">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SpeedTest ULTRA | PY</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SpeedTest ULTRA | FINAL</title>
+    <meta name="google" content="notranslate">
     <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
     
     <style>
@@ -11,199 +12,184 @@
             --neon-cyan: #00f3ff;
             --neon-pink: #bc13fe;
             --dark-bg: #050505;
-            --grid-color: rgba(0, 243, 255, 0.15);
+            --grid-color: rgba(0, 243, 255, 0.1);
+            --panel-bg: rgba(10, 15, 20, 0.85);
         }
 
         body {
             background-color: var(--dark-bg);
             color: white;
-            font-family: 'Share Tech Mono', monospace; /* Fuente tipo Hacker */
+            font-family: 'Share Tech Mono', monospace;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             min-height: 100vh;
             margin: 0;
-            overflow: hidden;
+            overflow-x: hidden;
         }
 
-        /* FONDO CIBERNETICO 3D */
+        /* FONDO MATRIX */
         .cyber-grid {
             position: fixed;
-            top: 0; left: 0; width: 200vw; height: 200vh;
+            top: -50%; left: -50%; width: 200vw; height: 200vh;
             background-image: 
                 linear-gradient(var(--grid-color) 1px, transparent 1px),
                 linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
-            background-size: 50px 50px;
-            transform: perspective(500px) rotateX(60deg) translateY(-100px) translateZ(-200px);
-            animation: gridMove 20s linear infinite;
+            background-size: 40px 40px;
+            transform: perspective(500px) rotateX(60deg);
+            animation: gridMove 10s linear infinite;
             z-index: -2;
-            opacity: 0.6;
+            opacity: 0.5;
         }
 
         @keyframes gridMove {
-            0% { transform: perspective(500px) rotateX(60deg) translateY(0) translateZ(-200px); }
-            100% { transform: perspective(500px) rotateX(60deg) translateY(50px) translateZ(-200px); }
+            0% { transform: perspective(500px) rotateX(60deg) translateY(0); }
+            100% { transform: perspective(500px) rotateX(60deg) translateY(40px); }
         }
 
         .vignette {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: radial-gradient(circle, transparent 40%, #000 100%);
+            background: radial-gradient(circle, transparent 20%, #000 100%);
             z-index: -1;
         }
 
-        /* INTERFAZ PRINCIPAL */
+        /* INTERFAZ */
         .interface {
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
             position: relative;
             z-index: 10;
-            text-align: center;
+            padding: 20px;
         }
 
         .title {
             font-family: 'Orbitron', sans-serif;
-            font-size: 2.5rem;
-            text-transform: uppercase;
-            letter-spacing: 5px;
-            background: linear-gradient(to right, #fff, var(--neon-cyan));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-shadow: 0 0 20px var(--neon-cyan);
-            margin-bottom: 40px;
+            font-size: 2rem;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+            text-shadow: 0 0 15px var(--neon-cyan);
         }
 
-        /* EL GAUGE AVANZADO */
+        /* SELECTOR DE SERVIDOR */
+        .server-box {
+            margin-bottom: 30px;
+            display: inline-block;
+            border: 1px solid #333;
+            padding: 5px 15px;
+            background: rgba(0,0,0,0.6);
+            border-radius: 4px;
+        }
+        
+        select {
+            background: transparent;
+            color: var(--neon-cyan);
+            border: none;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1rem;
+            outline: none;
+            cursor: pointer;
+        }
+
+        /* GAUGE */
         .gauge-container {
             position: relative;
-            width: 320px;
-            height: 320px;
-            margin: 0 auto 40px;
+            width: 280px;
+            height: 280px;
+            margin: 0 auto;
         }
 
-        /* Anillo exterior rotatorio */
         .outer-ring {
             position: absolute;
-            top: -10px; left: -10px; right: -10px; bottom: -10px;
-            border: 2px dashed rgba(255, 255, 255, 0.1);
+            top: -5px; left: -5px; right: -5px; bottom: -5px;
+            border: 1px dashed rgba(255, 255, 255, 0.2);
             border-radius: 50%;
-            animation: spin 10s linear infinite;
+            animation: spin 8s linear infinite reverse;
         }
 
-        /* SVG Circular */
-        svg {
-            transform: rotate(-90deg);
-            width: 100%; height: 100%;
-            filter: drop-shadow(0 0 10px var(--neon-pink));
-        }
-
-        circle {
-            fill: none;
-            stroke-width: 10;
-            stroke-linecap: round;
-        }
-
+        svg { transform: rotate(-90deg); width: 100%; height: 100%; }
+        circle { fill: none; stroke-width: 8; stroke-linecap: round; }
         .circle-bg { stroke: rgba(255,255,255,0.05); }
         
         .circle-progress {
-            stroke: url(#gradient);
-            stroke-dasharray: 880; /* Circunferencia */
-            stroke-dashoffset: 880; 
-            transition: stroke-dashoffset 0.1s linear; /* Más fluido para actualizaciones rápidas */
+            stroke: var(--neon-cyan);
+            stroke-dasharray: 750; stroke-dashoffset: 750;
+            transition: stroke-dashoffset 0.1s linear, stroke 0.3s;
+            filter: drop-shadow(0 0 5px currentColor);
         }
 
-        .center-display {
+        .center-text {
             position: absolute;
             top: 50%; left: 50%;
             transform: translate(-50%, -50%);
-            text-align: center;
         }
 
         .speed-val {
             font-family: 'Orbitron', sans-serif;
-            font-size: 4.5rem;
+            font-size: 3.5rem;
             font-weight: 900;
-            color: white;
             line-height: 1;
-            text-shadow: 0 0 20px var(--neon-cyan);
         }
 
-        .speed-unit {
-            font-size: 1.2rem;
-            color: var(--neon-pink);
-            letter-spacing: 3px;
-        }
+        .phase-label { font-size: 0.9rem; color: #888; margin-bottom: 5px; letter-spacing: 2px;}
 
-        /* BOTÓN DE LANZAMIENTO */
-        .btn-launch {
-            background: rgba(0,0,0,0.5);
-            color: var(--neon-cyan);
-            border: 2px solid var(--neon-cyan);
-            padding: 20px 60px;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 1.2rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            cursor: pointer;
+        /* GRAFICO LIVE */
+        .graph-container {
+            width: 280px;
+            height: 60px;
+            margin: 20px auto;
+            border-bottom: 1px solid #333;
+            border-left: 1px solid #333;
+            background: rgba(0,0,0,0.3);
             position: relative;
             overflow: hidden;
-            transition: 0.3s;
-            box-shadow: 0 0 15px var(--neon-cyan);
-            clip-path: polygon(10% 0, 100% 0, 100% 70%, 90% 100%, 0 100%, 0 30%);
-        }
-
-        .btn-launch:hover {
-            background: var(--neon-cyan);
-            color: black;
-            box-shadow: 0 0 50px var(--neon-cyan);
-        }
-
-        /* DATOS EXTRA */
-        .data-grid {
-            display: flex;
-            gap: 40px;
-            justify-content: center;
-            margin-bottom: 30px;
-            opacity: 0.7;
         }
         
-        .data-item div:first-child { font-size: 0.8rem; color: #888; }
-        .data-item div:last-child { font-size: 1.5rem; color: #fff; text-shadow: 0 0 10px white;}
+        canvas { display: block; width: 100%; height: 100%; }
 
-        .status-msg {
-            height: 20px;
-            color: var(--neon-pink);
-            margin-bottom: 20px;
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
+        /* RESULTADOS */
+        .results-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            margin: 30px 0;
+            opacity: 0.8;
         }
+        
+        .res-box { background: rgba(255,255,255,0.05); padding: 10px; border-radius: 5px; }
+        .res-label { font-size: 0.7rem; color: #888; margin-bottom: 5px; }
+        .res-val { font-size: 1.2rem; color: white; text-shadow: 0 0 5px rgba(255,255,255,0.3); }
+
+        /* BOTON */
+        .btn-launch {
+            background: transparent;
+            color: var(--neon-cyan);
+            border: 2px solid var(--neon-cyan);
+            padding: 15px 50px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.2);
+            text-transform: uppercase;
+        }
+        .btn-launch:hover { background: var(--neon-cyan); color: #000; box-shadow: 0 0 30px var(--neon-cyan); }
 
         @keyframes spin { 100% { transform: rotate(360deg); } }
 
-        /* PUBLICIDAD ESTILO HUD */
+        /* ADS */
         .ad-space {
-            margin-top: 50px;
-            border: 1px solid #333;
-            background: rgba(0,0,0,0.8);
-            width: 728px;
+            margin-top: 40px;
+            border: 1px dashed #444;
             height: 90px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #444;
-            position: relative;
-            max-width: 90vw;
-        }
-        .ad-space::before {
-            content: "SPONSOR_LINK_V.0.1";
-            position: absolute;
-            top: -10px; left: 10px;
-            font-size: 0.6rem;
-            background: var(--dark-bg);
-            padding: 0 5px;
-            color: #666;
+            display: flex; align-items: center; justify-content: center;
+            color: #444; font-size: 0.8rem;
+            background: rgba(0,0,0,0.5);
         }
 
+        .notranslate { translate: no; }
     </style>
 </head>
 <body>
@@ -212,122 +198,178 @@
     <div class="vignette"></div>
 
     <div class="interface">
-        <div class="title">NETSPEED <span style="color:var(--neon-pink)">ULTRA</span></div>
+        <div class="title notranslate">NET<span style="color:var(--neon-pink)">SPEED</span></div>
 
-        <div class="data-grid">
-            <div class="data-item">
-                <div>PING</div>
-                <div id="pingVal">--</div>
-            </div>
-            <div class="data-item">
-                <div>JITTER</div>
-                <div id="jitterVal">--</div>
-            </div>
-            <div class="data-item">
-                <div>IP</div>
-                <div id="ipVal">192.168.X.X</div>
-            </div>
+        <div class="server-box">
+            <span style="color:#666; font-size:0.8rem">SERVER:</span>
+            <select class="notranslate" id="serverSelect">
+                <option>ASUNCIÓN - TIGO PY</option>
+                <option>ASUNCIÓN - PERSONAL</option>
+                <option>SAO PAULO - AWS</option>
+                <option>MIAMI - CLOUDFLARE</option>
+            </select>
         </div>
-
-        <div class="status-msg" id="statusMsg">SYSTEM READY</div>
 
         <div class="gauge-container">
             <div class="outer-ring"></div>
             <svg>
-                <defs>
-                    <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stop-color="#00f3ff" />
-                        <stop offset="100%" stop-color="#bc13fe" />
-                    </linearGradient>
-                </defs>
-                <circle class="circle-bg" cx="160" cy="160" r="140"></circle>
-                <circle id="progressCircle" class="circle-progress" cx="160" cy="160" r="140"></circle>
+                <circle class="circle-bg" cx="140" cy="140" r="120"></circle>
+                <circle id="progressCircle" class="circle-progress" cx="140" cy="140" r="120"></circle>
             </svg>
-            <div class="center-display">
-                <div class="speed-val" id="speedVal">000</div>
-                <div class="speed-unit">MBPS</div>
+            <div class="center-text">
+                <div id="phaseText" class="phase-label notranslate">READY</div>
+                <div id="speedVal" class="speed-val notranslate">0.0</div>
+                <div class="phase-label notranslate" style="margin-top:5px">MBPS</div>
             </div>
         </div>
 
-        <button class="btn-launch" id="startBtn" onclick="runSequence()">INICIAR TEST</button>
+        <div class="graph-container">
+            <canvas id="speedGraph"></canvas>
+        </div>
+
+        <div class="results-grid">
+            <div class="res-box">
+                <div class="res-label notranslate">PING</div>
+                <div id="pingRes" class="res-val notranslate">--</div>
+            </div>
+            <div class="res-box">
+                <div class="res-label notranslate" style="color:var(--neon-cyan)">DOWNLOAD</div>
+                <div id="dlRes" class="res-val notranslate">--</div>
+            </div>
+            <div class="res-box">
+                <div class="res-label notranslate" style="color:var(--neon-pink)">UPLOAD</div>
+                <div id="ulRes" class="res-val notranslate">--</div>
+            </div>
+        </div>
+
+        <button id="startBtn" class="btn-launch notranslate" onclick="startFullTest()">INICIAR TEST</button>
         
-        <div class="ad-space">
-            ESPACIO PARA PUBLICIDAD (TIGO / PERSONAL)
+        <div class="ad-space notranslate">
+            ESPACIO PUBLICITARIO
         </div>
     </div>
 
     <script>
-        // LÓGICA DE SIMULACIÓN AVANZADA
-        // Nota: Para fines demo visual, usamos simulación controlada
-        // que da una sensación mucho más realista y larga.
+        let isRunning = false;
+        
+        // Configuración del Gráfico
+        const canvas = document.getElementById('speedGraph');
+        const ctx = canvas.getContext('2d');
+        let graphPoints = [];
+        let graphWidth, graphHeight;
 
-        function runSequence() {
+        function resizeCanvas() {
+            canvas.width = canvas.parentElement.offsetWidth;
+            canvas.height = canvas.parentElement.offsetHeight;
+            graphWidth = canvas.width;
+            graphHeight = canvas.height;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function drawGraph(value, maxVal, color) {
+            graphPoints.push(value);
+            if(graphPoints.length > graphWidth / 2) graphPoints.shift();
+
+            ctx.clearRect(0, 0, graphWidth, graphHeight);
+            ctx.beginPath();
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 2;
+
+            for(let i=0; i<graphPoints.length; i++) {
+                let x = i * 2;
+                let h = (graphPoints[i] / maxVal) * graphHeight; // Altura relativa
+                let y = graphHeight - h;
+                if(i===0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+        }
+
+        async function startFullTest() {
+            if(isRunning) return;
+            isRunning = true;
+            
             const btn = document.getElementById('startBtn');
-            const status = document.getElementById('statusMsg');
-            const speedVal = document.getElementById('speedVal');
             const circle = document.getElementById('progressCircle');
-            const pingVal = document.getElementById('pingVal');
+            const speedDisplay = document.getElementById('speedVal');
+            const phaseDisplay = document.getElementById('phaseText');
             
-            btn.style.display = 'none';
+            btn.style.opacity = "0.5";
+            btn.innerHTML = "EJECUTANDO...";
             
-            // FASE 1: INICIALIZACIÓN (1.5 segundos)
-            status.innerHTML = "ESTABLECIENDO CONEXIÓN...";
-            let step = 0;
-            
-            // Simulamos Ping rápido
-            setTimeout(() => {
-                pingVal.innerHTML = Math.floor(Math.random() * (20 - 5) + 5) + " <span style='font-size:10px'>ms</span>";
-                document.getElementById('jitterVal').innerHTML = Math.floor(Math.random() * 5) + " <span style='font-size:10px'>ms</span>";
-                status.innerHTML = "INICIANDO DESCARGA...";
-            }, 1500);
+            // RESET
+            document.getElementById('dlRes').innerHTML = "--";
+            document.getElementById('ulRes').innerHTML = "--";
+            graphPoints = [];
+            ctx.clearRect(0,0, graphWidth, graphHeight);
 
-            // FASE 2: EL TEST DE VELOCIDAD (10 Segundos)
-            setTimeout(() => {
-                let duration = 8000; // 8 segundos de medición pura
+            // 1. PING (Simulado)
+            phaseDisplay.innerHTML = "PING...";
+            await new Promise(r => setTimeout(r, 1000));
+            let ping = Math.floor(Math.random() * (15 - 5) + 5);
+            document.getElementById('pingRes').innerHTML = ping + " ms";
+
+            // 2. DESCARGA (Cyan)
+            phaseDisplay.innerHTML = "DOWNLOAD";
+            circle.style.color = "#00f3ff"; // Cyan
+            let dlSpeed = await runPhase(60, 100, "#00f3ff", circle, speedDisplay);
+            document.getElementById('dlRes').innerHTML = dlSpeed.toFixed(1);
+            
+            // Pausa Dramática
+            speedDisplay.innerHTML = "0.0";
+            circle.style.strokeDashoffset = 750;
+            graphPoints = []; // Limpiar gráfico para nueva fase
+            await new Promise(r => setTimeout(r, 1000));
+
+            // 3. SUBIDA (Pink) - Suele ser menor en casas (Simulamos asimetría)
+            phaseDisplay.innerHTML = "UPLOAD";
+            circle.style.color = "#bc13fe"; // Pink
+            circle.style.stroke = "#bc13fe"; // Force color change
+            let ulSpeed = await runPhase(20, 50, "#bc13fe", circle, speedDisplay);
+            document.getElementById('ulRes').innerHTML = ulSpeed.toFixed(1);
+
+            // FINAL
+            phaseDisplay.innerHTML = "COMPLETE";
+            btn.innerHTML = "REINICIAR";
+            btn.style.opacity = "1";
+            isRunning = false;
+        }
+
+        function runPhase(minTarget, maxTarget, color, circle, textElement) {
+            return new Promise(resolve => {
+                let duration = 6000; // 6 segundos por fase
                 let startTime = Date.now();
-                let maxSpeedTarget = 60 + Math.random() * 40; // Objetivo aleatorio entre 60 y 100 mbps (simulado)
+                let targetSpeed = Math.random() * (maxTarget - minTarget) + minTarget;
                 
                 let interval = setInterval(() => {
                     let elapsed = Date.now() - startTime;
                     let progress = elapsed / duration;
-                    
+
                     if (progress >= 1) {
                         clearInterval(interval);
-                        finishTest(maxSpeedTarget);
+                        resolve(targetSpeed);
                         return;
                     }
 
-                    // Curva de velocidad: Sube rápido, fluctúa y se estabiliza
-                    // Math.sin se usa para crear fluctuaciones realistas
-                    let currentSpeed = maxSpeedTarget * progress; 
-                    
-                    // Añadir "ruido" (fluctuación)
-                    let noise = (Math.random() - 0.5) * 10; 
-                    if (progress > 0.8) noise = 0; // Estabilizar al final
-
-                    let displaySpeed = currentSpeed + noise;
-                    if(displaySpeed < 0) displaySpeed = 0;
+                    // Curva de velocidad con ruido
+                    let currentSpeed = targetSpeed * (progress < 0.2 ? progress * 5 : 1);
+                    let noise = (Math.random() - 0.5) * (targetSpeed * 0.1);
+                    let displayVal = Math.max(0, currentSpeed + noise);
 
                     // Actualizar UI
-                    speedVal.innerHTML = displaySpeed.toFixed(1);
+                    textElement.innerHTML = displayVal.toFixed(1);
                     
-                    // Llenar barra circular (Max visual 150 para el gauge)
-                    let circleMax = 880;
-                    let circleOffset = circleMax - (circleMax * (displaySpeed / 150)); 
-                    if (circleOffset < 0) circleOffset = 0;
-                    circle.style.strokeDashoffset = circleOffset;
+                    // Actualizar Círculo
+                    let offset = 750 - (750 * (displayVal / 150)); // 150 es el tope visual
+                    circle.style.strokeDashoffset = Math.max(0, offset);
+                    circle.style.stroke = color;
 
-                }, 50); // Actualizar cada 50ms para fluidez extrema
+                    // Actualizar Gráfico
+                    drawGraph(displayVal, 150, color);
 
-            }, 2000);
-        }
-
-        function finishTest(finalSpeed) {
-            document.getElementById('statusMsg').innerHTML = "TEST FINALIZADO :: DATOS GUARDADOS";
-            document.getElementById('statusMsg').style.color = "#00f3ff";
-            document.getElementById('startBtn').style.display = "inline-block";
-            document.getElementById('startBtn').innerHTML = "RE-ESCANEAR";
-            document.getElementById('speedVal').innerHTML = finalSpeed.toFixed(2);
+                }, 50);
+            });
         }
     </script>
 </body>
