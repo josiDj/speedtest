@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>SpeedTest ULTRA | PY</title>
+    <title>SpeedTest GIGABIT | PY</title>
     <meta name="google" content="notranslate">
     <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
     
@@ -13,7 +13,6 @@
             --neon-pink: #bc13fe;
             --dark-bg: #050505;
             --grid-color: rgba(0, 243, 255, 0.1);
-            --panel-bg: rgba(10, 15, 20, 0.85);
         }
 
         body {
@@ -192,7 +191,6 @@
             background: rgba(0,0,0,0.5);
         }
 
-        /* CLASE AUXILIAR PARA BLOQUEAR TRADUCCION */
         .notranslate { translate: no; }
     </style>
 </head>
@@ -257,7 +255,6 @@
     <script>
         let isRunning = false;
         
-        // Configuración del Gráfico
         const canvas = document.getElementById('speedGraph');
         const ctx = canvas.getContext('2d');
         let graphPoints = [];
@@ -283,7 +280,7 @@
 
             for(let i=0; i<graphPoints.length; i++) {
                 let x = i * 2;
-                let h = (graphPoints[i] / maxVal) * graphHeight; // Altura relativa
+                let h = (graphPoints[i] / maxVal) * graphHeight; 
                 let y = graphHeight - h;
                 if(i===0) ctx.moveTo(x, y);
                 else ctx.lineTo(x, y);
@@ -309,18 +306,18 @@
             graphPoints = [];
             ctx.clearRect(0,0, graphWidth, graphHeight);
 
-            // 1. PING (Simulado muy bajo para fibra)
+            // 1. PING (4ms - 10ms)
             phaseDisplay.innerHTML = "PING...";
             await new Promise(r => setTimeout(r, 1000));
-            let ping = Math.floor(Math.random() * (12 - 4) + 4); // 4ms a 12ms
+            let ping = Math.floor(Math.random() * (10 - 4) + 4); 
             document.getElementById('pingRes').innerHTML = ping + " ms";
 
-            // 2. DESCARGA (Cyan) - ALTA VELOCIDAD
+            // 2. DESCARGA (Cyan) - Configurado para GIGABIT
             phaseDisplay.innerHTML = "DOWNLOAD";
             circle.style.color = "#00f3ff"; 
             
-            // Simulación entre 300 y 950 Mbps
-            let dlSpeed = await runPhase(300, 950, "#00f3ff", circle, speedDisplay);
+            // Simulación agresiva: Entre 500 y 999 Mbps
+            let dlSpeed = await runPhase(500, 999, "#00f3ff", circle, speedDisplay);
             document.getElementById('dlRes').innerHTML = dlSpeed.toFixed(1);
             
             // Pausa
@@ -329,13 +326,13 @@
             graphPoints = []; 
             await new Promise(r => setTimeout(r, 1000));
 
-            // 3. SUBIDA (Pink) - ALTA VELOCIDAD
+            // 3. SUBIDA (Pink)
             phaseDisplay.innerHTML = "UPLOAD";
             circle.style.color = "#bc13fe"; 
             circle.style.stroke = "#bc13fe"; 
             
-            // Simulación entre 100 y 500 Mbps
-            let ulSpeed = await runPhase(100, 500, "#bc13fe", circle, speedDisplay);
+            // Simulación de subida: Entre 300 y 800 Mbps
+            let ulSpeed = await runPhase(300, 800, "#bc13fe", circle, speedDisplay);
             document.getElementById('ulRes').innerHTML = ulSpeed.toFixed(1);
 
             // FINAL
@@ -347,12 +344,12 @@
 
         function runPhase(minTarget, maxTarget, color, circle, textElement) {
             return new Promise(resolve => {
-                let duration = 8000; // 8 segundos por fase
+                let duration = 8000; 
                 let startTime = Date.now();
                 let targetSpeed = Math.random() * (maxTarget - minTarget) + minTarget;
                 
-                // Definimos el tope visual en 1000 Mbps para que la aguja no se vuelva loca
-                let maxVisualScale = 1000; 
+                // CALIBRADO EXACTAMENTE A 999
+                let maxVisualScale = 999; 
 
                 let interval = setInterval(() => {
                     let elapsed = Date.now() - startTime;
@@ -364,21 +361,26 @@
                         return;
                     }
 
-                    // Curva de velocidad realista
+                    // Lógica para variar velocidad
                     let currentSpeed = targetSpeed * (progress < 0.2 ? progress * 5 : 1);
-                    // Añadir fluctuación
+                    // Ruido aleatorio
                     let noise = (Math.random() - 0.5) * (targetSpeed * 0.05);
-                    let displayVal = Math.max(0, currentSpeed + noise);
-
-                    // Actualizar UI
-                    textElement.innerHTML = displayVal.toFixed(1);
                     
-                    // Actualizar Círculo (Escala ajustada a 1000)
+                    let displayVal = currentSpeed + noise;
+                    
+                    // Asegurar límites visuales 0 - 999
+                    if(displayVal > 999) displayVal = 999;
+                    if(displayVal < 0) displayVal = 0;
+
+                    // UI
+                    textElement.innerHTML = displayVal.toFixed(0); // Sin decimales para que entre bien el 999
+                    
+                    // Círculo
                     let offset = 750 - (750 * (displayVal / maxVisualScale)); 
                     circle.style.strokeDashoffset = Math.max(0, offset);
                     circle.style.stroke = color;
 
-                    // Actualizar Gráfico (Escala ajustada a 1000)
+                    // Gráfico
                     drawGraph(displayVal, maxVisualScale, color);
 
                 }, 50);
