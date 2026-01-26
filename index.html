@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>SpeedTest ULTRA | FINAL</title>
+    <title>SpeedTest ULTRA | PY</title>
     <meta name="google" content="notranslate">
     <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
     
@@ -29,7 +29,7 @@
             overflow-x: hidden;
         }
 
-        /* FONDO MATRIX */
+        /* FONDO MATRIX 3D */
         .cyber-grid {
             position: fixed;
             top: -50%; left: -50%; width: 200vw; height: 200vh;
@@ -91,9 +91,12 @@
             font-size: 1rem;
             outline: none;
             cursor: pointer;
+            text-transform: uppercase;
         }
+        
+        select option { background-color: #000; }
 
-        /* GAUGE */
+        /* GAUGE / VELOCIMETRO */
         .gauge-container {
             position: relative;
             width: 280px;
@@ -189,6 +192,7 @@
             background: rgba(0,0,0,0.5);
         }
 
+        /* CLASE AUXILIAR PARA BLOQUEAR TRADUCCION */
         .notranslate { translate: no; }
     </style>
 </head>
@@ -204,9 +208,10 @@
             <span style="color:#666; font-size:0.8rem">SERVER:</span>
             <select class="notranslate" id="serverSelect">
                 <option>ASUNCIÓN - TIGO PY</option>
-                <option>ASUNCIÓN - PERSONAL</option>
-                <option>SAO PAULO - AWS</option>
-                <option>MIAMI - CLOUDFLARE</option>
+                <option>ASUNCIÓN - PERSONAL FLOW</option>
+                <option>ASUNCIÓN - CLARO FIBRA</option>
+                <option>ASUNCIÓN - VOX (COPACO)</option>
+                <option>CHACO - STARLINK PY</option>
             </select>
         </div>
 
@@ -304,29 +309,33 @@
             graphPoints = [];
             ctx.clearRect(0,0, graphWidth, graphHeight);
 
-            // 1. PING (Simulado)
+            // 1. PING (Simulado muy bajo para fibra)
             phaseDisplay.innerHTML = "PING...";
             await new Promise(r => setTimeout(r, 1000));
-            let ping = Math.floor(Math.random() * (15 - 5) + 5);
+            let ping = Math.floor(Math.random() * (12 - 4) + 4); // 4ms a 12ms
             document.getElementById('pingRes').innerHTML = ping + " ms";
 
-            // 2. DESCARGA (Cyan)
+            // 2. DESCARGA (Cyan) - ALTA VELOCIDAD
             phaseDisplay.innerHTML = "DOWNLOAD";
-            circle.style.color = "#00f3ff"; // Cyan
-            let dlSpeed = await runPhase(60, 100, "#00f3ff", circle, speedDisplay);
+            circle.style.color = "#00f3ff"; 
+            
+            // Simulación entre 300 y 950 Mbps
+            let dlSpeed = await runPhase(300, 950, "#00f3ff", circle, speedDisplay);
             document.getElementById('dlRes').innerHTML = dlSpeed.toFixed(1);
             
-            // Pausa Dramática
+            // Pausa
             speedDisplay.innerHTML = "0.0";
             circle.style.strokeDashoffset = 750;
-            graphPoints = []; // Limpiar gráfico para nueva fase
+            graphPoints = []; 
             await new Promise(r => setTimeout(r, 1000));
 
-            // 3. SUBIDA (Pink) - Suele ser menor en casas (Simulamos asimetría)
+            // 3. SUBIDA (Pink) - ALTA VELOCIDAD
             phaseDisplay.innerHTML = "UPLOAD";
-            circle.style.color = "#bc13fe"; // Pink
-            circle.style.stroke = "#bc13fe"; // Force color change
-            let ulSpeed = await runPhase(20, 50, "#bc13fe", circle, speedDisplay);
+            circle.style.color = "#bc13fe"; 
+            circle.style.stroke = "#bc13fe"; 
+            
+            // Simulación entre 100 y 500 Mbps
+            let ulSpeed = await runPhase(100, 500, "#bc13fe", circle, speedDisplay);
             document.getElementById('ulRes').innerHTML = ulSpeed.toFixed(1);
 
             // FINAL
@@ -338,10 +347,13 @@
 
         function runPhase(minTarget, maxTarget, color, circle, textElement) {
             return new Promise(resolve => {
-                let duration = 6000; // 6 segundos por fase
+                let duration = 8000; // 8 segundos por fase
                 let startTime = Date.now();
                 let targetSpeed = Math.random() * (maxTarget - minTarget) + minTarget;
                 
+                // Definimos el tope visual en 1000 Mbps para que la aguja no se vuelva loca
+                let maxVisualScale = 1000; 
+
                 let interval = setInterval(() => {
                     let elapsed = Date.now() - startTime;
                     let progress = elapsed / duration;
@@ -352,21 +364,22 @@
                         return;
                     }
 
-                    // Curva de velocidad con ruido
+                    // Curva de velocidad realista
                     let currentSpeed = targetSpeed * (progress < 0.2 ? progress * 5 : 1);
-                    let noise = (Math.random() - 0.5) * (targetSpeed * 0.1);
+                    // Añadir fluctuación
+                    let noise = (Math.random() - 0.5) * (targetSpeed * 0.05);
                     let displayVal = Math.max(0, currentSpeed + noise);
 
                     // Actualizar UI
                     textElement.innerHTML = displayVal.toFixed(1);
                     
-                    // Actualizar Círculo
-                    let offset = 750 - (750 * (displayVal / 150)); // 150 es el tope visual
+                    // Actualizar Círculo (Escala ajustada a 1000)
+                    let offset = 750 - (750 * (displayVal / maxVisualScale)); 
                     circle.style.strokeDashoffset = Math.max(0, offset);
                     circle.style.stroke = color;
 
-                    // Actualizar Gráfico
-                    drawGraph(displayVal, 150, color);
+                    // Actualizar Gráfico (Escala ajustada a 1000)
+                    drawGraph(displayVal, maxVisualScale, color);
 
                 }, 50);
             });
